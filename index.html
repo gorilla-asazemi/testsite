@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yamada Taro | Web Designer Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C3E50', // Dark Blue (Main)
+                        accent: '#E74C3C',  // Red (Accent)
+                        bgLight: '#ECF0F1', // Light Gray (Background)
+                        bgDark: '#1a252f',  // Darker shade for contrast in dark mode
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        heading: ['"Montserrat"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slide-in-left': 'slideInLeft 0.8s ease-out forwards',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-50px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons (Lucide via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Styles for Utilities */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-card {
+            background: rgba(44, 62, 80, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animation Classes controlled by JS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="bg-bgLight text-primary dark:bg-primary dark:text-bgLight font-sans selection:bg-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-card" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-heading font-bold text-2xl tracking-tight">
+                        Logic <span class="text-accent">&</span> Magic
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="hover:text-accent transition-colors font-medium">About</a>
+                    <a href="#services" class="hover:text-accent transition-colors font-medium">Services</a>
+                    <a href="#works" class="hover:text-accent transition-colors font-medium">Works</a>
+                    <a href="#process" class="hover:text-accent transition-colors font-medium">Process</a>
+                    <a href="#contact" class="px-4 py-2 bg-accent text-white rounded-full hover:bg-opacity-90 transition-all shadow-md transform hover:-translate-y-0.5">Contact</a>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none">
+                        <i data-lucide="moon" class="block dark:hidden w-5 h-5"></i>
+                        <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="theme-toggle-mobile" class="mr-4 p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                        <i data-lucide="moon" class="block dark:hidden w-5 h-5"></i>
+                        <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-gray-200 dark:border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#about" class="block px-3 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 font-medium">About</a>
+                <a href="#services" class="block px-3 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 font-medium">Services</a>
+                <a href="#works" class="block px-3 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 font-medium">Works</a>
+                <a href="#process" class="block px-3 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 font-medium">Process</a>
+                <a href="#contact" class="block px-3 py-2 mt-4 text-accent font-bold">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        <!-- Background Elements (Magic) -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-accent/10 rounded-full mix-blend-multiply filter blur-xl animate-blob"></div>
+            <div class="absolute top-1/3 right-1/4 w-72 h-72 bg-primary/10 dark:bg-white/5 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-8 left-1/3 w-72 h-72 bg-purple-300/10 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 class="font-heading text-5xl md:text-7xl font-extrabold mb-6 tracking-tight leading-tight">
+                <span class="block opacity-0 animate-slide-in-left">Colors Logic,</span>
+                <span class="block text-accent opacity-0 animate-slide-in-left" style="animation-delay: 0.3s;">Designs Magic.</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-lg md:text-xl opacity-0 animate-fade-in-up" style="animation-delay: 0.8s;">
+                色彩検定1級の知識と確かなコーディング技術で、<br class="hidden md:block" />
+                企業の想いを「伝わる」形に。
+            </p>
+            <div class="mt-10 opacity-0 animate-fade-in-up" style="animation-delay: 1.2s;">
+                <a href="#works" class="px-8 py-3 border-2 border-primary dark:border-bgLight text-primary dark:text-bgLight font-bold rounded-full hover:bg-primary hover:text-white dark:hover:bg-bgLight dark:hover:text-primary transition-all duration-300">
+                    View My Works
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="arrow-down" class="w-6 h-6 text-gray-400"></i>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Image Column -->
+                <div class="reveal order-2 md:order-1 flex justify-center">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80">
+                        <div class="absolute inset-0 border-2 border-accent rounded-full transform rotate-6 scale-105 opacity-50"></div>
+                        <!-- Profile Image -->
+                        <div class="w-full h-full rounded-full overflow-hidden bg-gray-200 dark:bg-gray-700 shadow-xl z-10 relative group">
+                             <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=600&h=600&q=80" 
+                                  alt="山田太郎 プロフィール写真" 
+                                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                  onerror="this.src='https://randomuser.me/api/portraits/men/50.jpg'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Column -->
+                <div class="reveal order-1 md:order-2">
+                    <h2 class="font-heading text-4xl font-bold mb-6 relative inline-block">
+                        Who I Am
+                        <span class="absolute -bottom-2 left-0 w-1/3 h-1 bg-accent"></span>
+                    </h2>
+                    <h3 class="text-2xl font-bold mb-4">山田 太郎 <span class="text-base font-normal opacity-75 ml-2">Web Designer</span></h3>
+                    <p class="text-lg leading-relaxed mb-6 opacity-90">
+                        はじめまして。論理的な色彩設計と、遊び心のある実装を掛け合わせるWebデザイナーです。<br><br>
+                        「なんとなく綺麗」ではなく、「なぜその色なのか」「なぜその動きなのか」を言語化し、ユーザーの心を動かすデザインを提供します。色彩検定1級で培った理論をベースに、Web標準に準拠した丁寧なコーディングを行います。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded-full text-sm">色彩検定1級</span>
+                        <span class="px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded-full text-sm">HTML5/CSS3</span>
+                        <span class="px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded-full text-sm">JavaScript</span>
+                        <span class="px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded-full text-sm">Tailwind CSS</span>
+                        <span class="px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded-full text-sm">UI/UX Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gray-50 dark:bg-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-4xl font-bold mb-4">What I Can Do</h2>
+                <p class="opacity-75">なぜ私が選ばれるのか。3つの強み。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Logic -->
+                <div class="glass-card p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 reveal delay-100 border-t-4 border-primary">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6 text-primary dark:text-bgLight">
+                        <i data-lucide="brain-circuit" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Logic (理論)</h3>
+                    <p class="opacity-80 leading-relaxed">
+                        色彩検定1級の知見に基づいた、根拠のある配色設計。感覚だけでなく、ユーザー心理を動かすロジカルなUI/UXデザインを構築します。
+                    </p>
+                </div>
+
+                <!-- Magic -->
+                <div class="glass-card p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 reveal delay-200 border-t-4 border-accent">
+                    <div class="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mb-6 text-accent">
+                        <i data-lucide="wand-2" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Magic (実装)</h3>
+                    <p class="opacity-80 leading-relaxed">
+                        最新のコーディング技術を用いた、魔法のようにスムーズなアニメーションとレスポンシブ対応。デザインの意図を損なわない実装力。
+                    </p>
+                </div>
+
+                <!-- Growth -->
+                <div class="glass-card p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 reveal delay-300 border-t-4 border-green-500">
+                    <div class="w-14 h-14 bg-green-500/10 rounded-lg flex items-center justify-center mb-6 text-green-600 dark:text-green-400">
+                        <i data-lucide="trending-up" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Growth (成果)</h3>
+                    <p class="opacity-80 leading-relaxed">
+                        作って終わりではなく、企業の想いを「伝わる」形にし、成果（CV）に繋げるための運用まで視野に入れた提案を行います。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works Section -->
+    <section id="works" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-4xl font-bold mb-4">Selected Works</h2>
+                <p class="opacity-75">課題解決のプロセスと色彩設計の意図</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Work Item 1 -->
+                <div class="group relative bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg reveal delay-100">
+                    <div class="aspect-video bg-gray-200 dark:bg-gray-700 relative overflow-hidden">
+                        <!-- Placeholder Art -->
+                        <div class="absolute inset-0 flex items-center justify-center text-gray-400">
+                            <span class="font-heading font-bold text-2xl">Cafe Landing Page</span>
+                        </div>
+                        <!-- Overlay -->
+                        <div class="absolute inset-0 bg-primary/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="#" class="px-6 py-2 border border-white text-white rounded-full hover:bg-white hover:text-primary transition-colors">View Detail</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold group-hover:text-accent transition-colors">Organic Cafe Site</h3>
+                            <!-- Color Palette Indicator -->
+                            <div class="flex space-x-1">
+                                <div class="w-3 h-3 rounded-full bg-[#8D6E63]" title="Warm Brown"></div>
+                                <div class="w-3 h-3 rounded-full bg-[#66BB6A]" title="Fresh Green"></div>
+                                <div class="w-3 h-3 rounded-full bg-[#FFF3E0]" title="Cream"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm opacity-70 mb-3">Logic: 温かみと安心感を伝えるアースカラー構成。</p>
+                        <div class="flex flex-wrap gap-2 text-xs opacity-60">
+                            <span>#Design</span>
+                            <span>#Coding</span>
+                            <span>#WordPress</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Work Item 2 -->
+                <div class="group relative bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg reveal delay-200">
+                    <div class="aspect-video bg-gray-200 dark:bg-gray-700 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center text-gray-400">
+                            <span class="font-heading font-bold text-2xl">Tech Corp Site</span>
+                        </div>
+                        <div class="absolute inset-0 bg-primary/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="#" class="px-6 py-2 border border-white text-white rounded-full hover:bg-white hover:text-primary transition-colors">View Detail</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold group-hover:text-accent transition-colors">FinTech Corporate</h3>
+                            <div class="flex space-x-1">
+                                <div class="w-3 h-3 rounded-full bg-[#1A237E]" title="Trust Blue"></div>
+                                <div class="w-3 h-3 rounded-full bg-[#00BCD4]" title="Innovation Cyan"></div>
+                                <div class="w-3 h-3 rounded-full bg-[#F5F5F5]" title="Clean White"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm opacity-70 mb-3">Logic: 信頼（青）と革新（シアン）の対比。</p>
+                        <div class="flex flex-wrap gap-2 text-xs opacity-60">
+                            <span>#UI/UX</span>
+                            <span>#React</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Work Item 3 -->
+                 <div class="group relative bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg reveal delay-300">
+                    <div class="aspect-video bg-gray-200 dark:bg-gray-700 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center text-gray-400">
+                            <span class="font-heading font-bold text-2xl">EC Store</span>
+                        </div>
+                        <div class="absolute inset-0 bg-primary/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <a href="#" class="px-6 py-2 border border-white text-white rounded-full hover:bg-white hover:text-primary transition-colors">View Detail</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold group-hover:text-accent transition-colors">Apparel EC Brand</h3>
+                            <div class="flex space-x-1">
+                                <div class="w-3 h-3 rounded-full bg-[#212121]" title="Luxury Black"></div>
+                                <div class="w-3 h-3 rounded-full bg-[#D4AF37]" title="Gold Accent"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm opacity-70 mb-3">Logic: 商品を引き立てる無彩色と高級感の演出。</p>
+                        <div class="flex flex-wrap gap-2 text-xs opacity-60">
+                            <span>#Shopify</span>
+                            <span>#Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 bg-gray-50 dark:bg-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-4xl font-bold mb-4">Workflow</h2>
+                <p class="opacity-75">不安を取り除く、透明性の高い制作フロー</p>
+            </div>
+
+            <div class="relative">
+                <!-- Connector Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-300 dark:bg-gray-700 -translate-y-1/2 z-0"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md text-center reveal delay-100">
+                        <div class="w-12 h-12 mx-auto bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold mb-4 border-4 border-white dark:border-gray-800">1</div>
+                        <h3 class="font-bold mb-2">Hearing</h3>
+                        <p class="text-sm opacity-70">想いの言語化。<br>課題とゴールを共有します。</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md text-center reveal delay-200">
+                        <div class="w-12 h-12 mx-auto bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold mb-4 border-4 border-white dark:border-gray-800">2</div>
+                        <h3 class="font-bold mb-2">Planning (Logic)</h3>
+                        <p class="text-sm opacity-70">色彩・構成の設計。<br>「伝わる」骨組みを作ります。</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md text-center reveal delay-300">
+                        <div class="w-12 h-12 mx-auto bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold mb-4 border-4 border-white dark:border-gray-800">3</div>
+                        <h3 class="font-bold mb-2">Design & Dev (Magic)</h3>
+                        <p class="text-sm opacity-70">デザインと実装。<br>細部までこだわり抜きます。</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md text-center reveal delay-500">
+                        <div class="w-12 h-12 mx-auto bg-accent text-white rounded-full flex items-center justify-center text-xl font-bold mb-4 border-4 border-white dark:border-gray-800">4</div>
+                        <h3 class="font-bold mb-2 text-accent">Launch</h3>
+                        <p class="text-sm opacity-70">公開・サポート。<br>成果の計測も行います。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-primary text-bgLight">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <h2 class="font-heading text-4xl font-bold mb-6">Let’s Work Together</h2>
+            <p class="text-xl mb-10 opacity-90">
+                あなたの想いに、確かな論理と少しの魔法を。<br>
+                まずはお気軽にご相談ください。
+            </p>
+            <a href="mailto:hello@example.com" class="inline-flex items-center justify-center px-10 py-4 bg-accent text-white text-lg font-bold rounded-full shadow-lg hover:bg-opacity-90 hover:scale-105 transition-all duration-300 group">
+                <i data-lucide="mail" class="w-5 h-5 mr-2 group-hover:animate-bounce"></i>
+                お問い合わせはこちら
+            </a>
+            <p class="mt-8 text-sm opacity-60">※通常2営業日以内にご返信いたします。</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                &copy; 2026 Yamada Taro. All Rights Reserved.
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // -----------------------
+        // Dark Mode Logic
+        // -----------------------
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        
+        // Check local storage or system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // -----------------------
+        // Mobile Menu Logic
+        // -----------------------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // -----------------------
+        // Scroll Animation (Intersection Observer)
+        // -----------------------
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // -----------------------
+        // Navbar scroll effect
+        // -----------------------
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
